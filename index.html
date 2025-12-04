@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>TP AWS</title></head>
+<body>
+    <h1>Test Frontend EC2</h1>
+    <div id="output">Chargement...</div>
+    <script>
+        // METS TON IP EC2 JUSTE EN DESSOUS
+        fetch('http://13.53.197.51:3000/api/message')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('output').innerText = data.message;
+        })
+        .catch(err => {
+            console.error(err);
+            document.getElementById('output').innerText = "Erreur (check la console)";
+        });
+    </script>
+</body>
+</html>
